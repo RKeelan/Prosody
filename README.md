@@ -2,10 +2,7 @@
 
 [![CI](https://github.com/RKeelan/Prosody/actions/workflows/ci.yml/badge.svg)](https://github.com/RKeelan/Prosody/actions/workflows/ci.yml)
 
-A single-poem study session: syntax before interpretation, granular before broad. Prosody
-walks a learner through nine activities on one poem — from silent reading and scansion to
-pronoun resolution, diction, devices, allusions, and a final argument — revealing reference
-answers only after each answer is committed.
+A single-poem study session: syntax before interpretation, granular before broad. [Prosody](https://prosody.pages.dev) walks a learner through nine activities on one poem—from silent reading and scansion to pronoun resolution, diction, devices, allusions, and a final argument—revealing reference answers only after each answer is committed. Activities 7 to 9 (broad devices, allusions, and the argument) are placeholders.
 
 A personal tool, not a product. Mobile is a first-class target: every interaction is built on
 tapping tokens, never on browser text selection. See [Vision.md](Vision.md) for the full design.
@@ -30,14 +27,7 @@ validated against a shared Zod schema. Deployed to Cloudflare Pages.
 
 ## Deployment
 
-Cloudflare Pages builds from this repo: every push to `main` publishes production, and every
-pull request gets its own preview URL. Project settings:
-
-- Build command: `bun install --frozen-lockfile && bun run build`
-- Build output directory: `dist`
-- Environment variable `BUN_VERSION`, for Production and Preview, set to the version in
-  `.bun-version` (1.4.3). Cloudflare's build image ignores `.bun-version` and takes the Bun
-  version only from this variable.
+Cloudflare Pages builds from this repo: every push to `main` publishes production, and every pull request gets its own preview URL. [AGENTS.md](AGENTS.md) lists the project settings.
 
 ## License
 

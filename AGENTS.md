@@ -41,3 +41,11 @@ All dependencies are pinned to exact versions — no ranges (`^`, `~`, `>=`, `*`
 pins exact via `.npmrc` (`save-exact=true`) and `bunfig.toml` (`[install] exact = true`).
 Dependabot handles upgrades, grouped monthly, on the **bun** ecosystem (not npm — CI installs
 with `--frozen-lockfile`, so a stale `bun.lock` fails the build).
+
+## Deployment
+
+The Cloudflare Pages project builds from this repo with these settings:
+
+- Build command: `bun install --frozen-lockfile && bun run build`
+- Build output directory: `dist`
+- Environment variable `BUN_VERSION`, for Production and Preview: the version in `.bun-version`, which Cloudflare's build image ignores
