@@ -17,9 +17,9 @@ validated against a shared Zod schema. Deployed to Cloudflare Pages.
 
 - `bun install` — install dependencies
 - `bun run dev` — start Bun's dev server, with hot reload
-- `bun run check` — Biome lint and format check
+- `bun lint` — lint (add `--fix` to fix problems)
 - `bun run typecheck` — type-check `src/` and `scripts/`
-- `bun run format` — Biome auto-fix (format and safe lints)
+- `bun fmt` — format (add `--check` to only check)
 - `bun test` — run tests (fails under 75% coverage)
 - `bun run build` — type-check and build for production
 - `bun run preview` — preview the production build locally

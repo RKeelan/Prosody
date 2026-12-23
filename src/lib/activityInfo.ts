@@ -4,7 +4,7 @@
  */
 
 import type { ActiveActivities } from "./pack";
-import { ACTIVITY_KEYS, type ActivityKey } from "./session";
+import type { ActivityKey } from "./session";
 
 /** One activity's nav metadata. */
 export interface ActivityInfo {
@@ -16,9 +16,9 @@ export interface ActivityInfo {
 }
 
 /**
- * Every activity, in {@link ACTIVITY_KEYS} order. Spelled out rather than
+ * Every activity, in `ACTIVITY_KEYS` order. Spelled out rather than
  * generated so each title reads naturally; a test guards that the keys and
- * numbering stay in step with {@link ACTIVITY_KEYS} as the pack schema grows.
+ * numbering stay in step with `ACTIVITY_KEYS` as the pack schema grows.
  */
 export const ACTIVITIES: readonly ActivityInfo[] = [
   { key: "readSilently", number: 1, title: "Read silently" },

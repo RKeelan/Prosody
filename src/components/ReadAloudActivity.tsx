@@ -32,13 +32,13 @@ import {
   coerceScansionAnswer,
   cycleSegmentStress,
   type ScansionAnswer,
-  type StressMark,
   segmentsOf,
   splitFor,
+  type StressMark,
   toggleBreak,
   toggleRhyme,
-  type WordSplit,
   wordProgress,
+  type WordSplit,
 } from "@/lib/scansionAnswer";
 import {
   type CellGrade,
@@ -376,7 +376,7 @@ function MarkWord({ text, split, focused, onFocus }: MarkWordProps) {
     >
       {segments.map((segment, si) => (
         <span
-          // biome-ignore lint/suspicious/noArrayIndexKey: syllables have no id but a stable position
+          // eslint-disable-next-line react/no-array-index-key -- syllables have no id but a stable position
           key={si}
           className={cn(
             "relative inline-block px-0.5 pt-4",
@@ -426,7 +426,7 @@ function RevealWord({ reference, grade, learner, fallbackText }: RevealWordProps
             : "";
           return (
             <span
-              // biome-ignore lint/suspicious/noArrayIndexKey: syllables have no id but a stable position
+              // eslint-disable-next-line react/no-array-index-key -- syllables have no id but a stable position
               key={si}
               className={cn(
                 "relative inline-block px-0.5 pt-4 pb-3",
@@ -512,7 +512,7 @@ function FocusSheet({ text, split, onToggleBreak, onCycleStress, onDone }: Focus
       {/* Split row: letters with a toggle slot between each pair. */}
       <div className="flex flex-wrap items-center justify-center font-serif text-2xl">
         {letters.map((ch, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: letters are positional
+          // eslint-disable-next-line react/no-array-index-key -- letters are positional
           <span key={i} className="inline-flex items-center">
             {i > 0 && (
               <button
@@ -540,7 +540,7 @@ function FocusSheet({ text, split, onToggleBreak, onCycleStress, onDone }: Focus
       <div className="flex flex-wrap items-end justify-center gap-2">
         {segments.map((segment, si) => (
           <button
-            // biome-ignore lint/suspicious/noArrayIndexKey: syllables are positional
+            // eslint-disable-next-line react/no-array-index-key -- syllables are positional
             key={si}
             type="button"
             aria-label={`${segment}: ${split.stress[si] ?? "unmarked"}`}

@@ -7,9 +7,7 @@
     "dev": "bun ./index.html",
     "build": "bun scripts/require-bun.ts && bun run typecheck && bun scripts/build.ts",
     "preview": "bun scripts/preview.ts",
-    "check": "biome check .",
-    "typecheck": "bun --check",
-    "format": "biome check --fix .",
+    "typecheck": "bun check",
     "test": "bun test",
     "validate": "bun scripts/validate.ts"
   },
@@ -25,8 +23,7 @@
     "zustand": "5.0.15"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.12",
-    "@types/bun": "1.4.2",
+    "@types/bun": "1.5.0",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.7",
     "bun-plugin-tailwind": "0.1.2",

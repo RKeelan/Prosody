@@ -24,6 +24,9 @@ const result = await Bun.build({
   define: { "process.env.NODE_ENV": JSON.stringify("production") },
   // Cloudflare Pages serves the app from the domain root.
   publicPath: "/",
+  // Keep the syntax older browsers understand, such as `min-width` media queries,
+  // which Bun would otherwise rewrite for its newer default targets.
+  cssTarget: ["chrome87", "edge88", "firefox78", "safari14"],
 });
 
 for (const output of result.outputs) {

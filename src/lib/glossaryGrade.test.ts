@@ -3,8 +3,8 @@ import { emptyGlossaryAnswer, setPrimarySense } from "./glossaryAnswer";
 import {
   gradeLoadedWords,
   type LoadedOutcome,
-  type LoadedWord,
   loadedOutcome,
+  type LoadedWord,
   outcomeIsCorrect,
   outcomeIsMiss,
   resolveLoadedWord,

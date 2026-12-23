@@ -446,7 +446,7 @@ function RevealList({
             ? tagById(answer, result.tagId)?.note?.trim()
             : undefined;
           return (
-            // biome-ignore lint/suspicious/noArrayIndexKey: reference instances are a fixed, ordered list
+            // eslint-disable-next-line react/no-array-index-key -- reference instances are a fixed, ordered list
             <li key={i} className="flex flex-col gap-2 border-t pt-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="min-w-0 text-sm">
