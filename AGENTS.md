@@ -17,10 +17,9 @@ package doesn't upgrade the compiler. Grading logic lives in pure TypeScript mod
 
 - `bun install` — install dependencies
 - `bun run dev` — start Bun's dev server, with hot reload
-- `bun run check` — Biome lint and format check (`bun check` runs this script too, not the
-  type checker)
+- `bun lint` — lint (add `--fix` to fix problems)
 - `bun run typecheck` — type-check `src/` and `scripts/`
-- `bun run format` — Biome auto-fix (format and safe lints)
+- `bun fmt` — format (add `--check` to only check)
 - `bun test` — run tests (fails under 75% coverage)
 - `bun run build` — type-check and build for production into `dist/`
 - `bun run validate` — validate pack JSON files against the schema and consistency checks
@@ -30,10 +29,11 @@ package doesn't upgrade the compiler. Grading logic lives in pure TypeScript mod
 This repo overrides the usual "get commit-message and PR-body approval before committing"
 convention. A change the developer needs to test is testable only once its Cloudflare Pages
 preview builds, and that preview exists only after the PR is pushed. So the order is: build and
-gate the change (`bun run check`, `bun test`, `bun run build`), then commit, push, and open the
-PR straight away with a well-formed message—no pre-commit sign-off. Then hand the developer the
-preview URL (the stable branch alias, `https://<branch>.prosody.pages.dev`) and ask for approval.
-Fold any message or content feedback in by amending, and merge only on the developer's OK.
+gate the change (`bun lint`, `bun fmt --check`, `bun test`, `bun run build`), then commit, push,
+and open the PR straight away with a well-formed message—no pre-commit sign-off. Then hand the
+developer the preview URL (the stable branch alias, `https://<branch>.prosody.pages.dev`) and
+ask for approval. Fold any message or content feedback in by amending, and merge only on the
+developer's OK.
 
 ## Dependency Policy
 

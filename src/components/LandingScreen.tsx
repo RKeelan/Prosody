@@ -65,8 +65,8 @@ export function LandingScreen({ findings, onRawText }: LandingScreenProps) {
             <CardDescription>Drag a pack file here, or tap to choose one.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {/** biome-ignore lint/a11y/useSemanticElements: a drop zone is not natively expressible as a button */}
             <div
+              // eslint-disable-next-line jsx-a11y/prefer-tag-over-role -- a drop zone is not natively expressible as a button
               role="button"
               tabIndex={0}
               onClick={() => fileInputRef.current?.click()}
@@ -115,7 +115,7 @@ export function LandingScreen({ findings, onRawText }: LandingScreenProps) {
             <CardContent>
               <ul className="space-y-2 text-sm">
                 {findings.map((finding, i) => (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: findings have no stable identity of their own
+                  // eslint-disable-next-line react/no-array-index-key -- findings have no stable identity of their own
                   <li key={i} className="border-b pb-2 last:border-b-0 last:pb-0">
                     <span className="font-mono text-muted-foreground">{finding.location}</span>
                     <span className="block">{finding.message}</span>

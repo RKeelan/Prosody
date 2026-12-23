@@ -15,7 +15,7 @@
  */
 
 import type { ScansionLine, Stress, StressAnswer } from "./pack/scansion";
-import { type ScansionAnswer, type StressMark, splitFor } from "./scansionAnswer";
+import { type ScansionAnswer, splitFor, type StressMark } from "./scansionAnswer";
 import type { LineSyllables } from "./syllables";
 
 export type { StressMark };

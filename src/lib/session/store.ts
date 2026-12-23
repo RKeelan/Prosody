@@ -100,8 +100,7 @@ function setMissStatus(
 
 /** A single item the Activity 9 gate must have the learner clear or dismiss. */
 export type GateItem =
-  | { readonly kind: "mark"; readonly mark: Mark }
-  | { readonly kind: "miss"; readonly miss: Miss };
+  { readonly kind: "mark"; readonly mark: Mark } | { readonly kind: "miss"; readonly miss: Miss };
 
 /**
  * The Activity 9 gate list: every still-open Activity 1 mark, followed by every
@@ -268,14 +267,12 @@ export function createSessionStore(config: SessionStoreConfig): StoreApi<Session
         apply((s) =>
           updateActivity(s, activity, (a) => ({
             ...a,
-            misses: misses.map(
-              (m): Miss => ({
-                id: m.id,
-                source: activity,
-                description: m.description,
-                status: "open",
-              }),
-            ),
+            misses: misses.map((m): Miss => ({
+              id: m.id,
+              source: activity,
+              description: m.description,
+              status: "open",
+            })),
           })),
         ),
 

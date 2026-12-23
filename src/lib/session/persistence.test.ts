@@ -5,9 +5,9 @@ import {
   loadSession,
   parseSessionKey,
   rekeySession,
-  STORAGE_PREFIX,
   saveSession,
   sessionKey,
+  STORAGE_PREFIX,
 } from "./persistence";
 import { serialiseSession } from "./serialise";
 import { createMemoryStorage } from "./storage";

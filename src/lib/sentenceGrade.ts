@@ -47,8 +47,7 @@ export interface ResolvedTarget {
 
 /** The object slot's reference: "no object", or a resolved target when present. */
 export type ReferenceObject =
-  | { readonly kind: "none" }
-  | { readonly kind: "present"; readonly target: ResolvedTarget };
+  { readonly kind: "none" } | { readonly kind: "present"; readonly target: ResolvedTarget };
 
 /** One sentence's references, resolved once for grading. */
 export interface ReferenceSentence {

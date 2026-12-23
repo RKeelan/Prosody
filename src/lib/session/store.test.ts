@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { freshSession } from "./model";
 import { loadSession } from "./persistence";
 import { createMemoryStorage, type SessionStorage } from "./storage";
-import { createSessionStore, type SessionStoreState, selectGateItems } from "./store";
+import { createSessionStore, selectGateItems, type SessionStoreState } from "./store";
 
 /** A store over a fresh session, with an optional storage and a fixed clock. */
 function makeStore(options: { storage?: SessionStorage; now?: () => number } = {}) {

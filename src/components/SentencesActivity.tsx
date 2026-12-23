@@ -68,9 +68,9 @@ import {
   type ReferenceSentence,
   resolveSentence,
   type SelfGrade,
-  SLOTS,
-  type Slot,
   selfGradeKey,
+  type Slot,
+  SLOTS,
 } from "@/lib/sentenceGrade";
 import type { SessionStoreState } from "@/lib/session";
 import type { TokenisedPoem } from "@/lib/tokenise";
@@ -156,7 +156,7 @@ function missDescription(sentenceIndex: number, slot: Slot, outcome: PartOutcome
 }
 
 export function SentencesActivity({ pack, tokenised, store }: SentencesActivityProps) {
-  const sentences = pack.sentences ?? [];
+  const sentences = useMemo(() => pack.sentences ?? [], [pack.sentences]);
 
   const committed = useStore(store, (s) => s.session.currentAttempt.activities.sentences.committed);
   const rawAnswers = useStore(store, (s) => s.session.currentAttempt.activities.sentences.answers);
@@ -379,7 +379,7 @@ export function SentencesActivity({ pack, tokenised, store }: SentencesActivityP
         <div className="flex flex-wrap items-center gap-1">
           {sentences.map((_, i) => (
             <button
-              // biome-ignore lint/suspicious/noArrayIndexKey: sentences are a fixed, ordered list
+              // eslint-disable-next-line react/no-array-index-key -- sentences are a fixed, ordered list
               key={i}
               type="button"
               aria-pressed={i === active}
@@ -580,7 +580,7 @@ function RevealList({
 
       <ul className="flex flex-col gap-4">
         {sentences.map((sentence, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: sentences are a fixed, ordered list
+          // eslint-disable-next-line react/no-array-index-key -- sentences are a fixed, ordered list
           <li key={i} className="flex flex-col gap-2 border-t pt-3">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="font-medium text-sm">Sentence {i + 1}</span>
@@ -787,7 +787,7 @@ function ClauseNodeView({ node }: { node: ClauseNode }) {
       <li className="text-sm">
         <span className="font-serif">{node.label}</span>
         {node.children?.map((child, i) => (
-          // biome-ignore lint/suspicious/noArrayIndexKey: a clause tree is a fixed, ordered structure
+          // eslint-disable-next-line react/no-array-index-key -- a clause tree is a fixed, ordered structure
           <ClauseNodeView key={i} node={child} />
         ))}
       </li>

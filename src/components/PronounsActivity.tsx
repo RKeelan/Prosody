@@ -107,7 +107,7 @@ function missDescription(pronoun: string, outcome: PronounOutcome): string {
 }
 
 export function PronounsActivity({ pack, tokenised, store }: PronounsActivityProps) {
-  const pronouns = pack.pronouns ?? [];
+  const pronouns = useMemo(() => pack.pronouns ?? [], [pack.pronouns]);
 
   const committed = useStore(store, (s) => s.session.currentAttempt.activities.pronouns.committed);
   const rawAnswers = useStore(store, (s) => s.session.currentAttempt.activities.pronouns.answers);

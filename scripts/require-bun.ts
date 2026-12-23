@@ -2,9 +2,9 @@
 /**
  * Fails when the running Bun is older than the one in `.bun-version`.
  *
- * An older Bun can pass the build without checking anything: before 1.4,
- * `bun --check` prints its help and exits 0. Cloudflare Pages builds with its
- * own default Bun unless the project's `BUN_VERSION` variable says otherwise,
+ * An older Bun can pass the build with a different result, because `Bun.build`
+ * ignores options it does not know. Cloudflare Pages builds with its own
+ * default Bun unless the project's `BUN_VERSION` variable says otherwise,
  * so the build starts with this script.
  */
 
