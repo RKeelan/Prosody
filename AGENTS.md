@@ -29,8 +29,8 @@ package doesn't upgrade the compiler. Grading logic lives in pure TypeScript mod
 This repo overrides the usual "get commit-message and PR-body approval before committing"
 convention. A change the developer needs to test is testable only once its Cloudflare Pages
 preview builds, and that preview exists only after the PR is pushed. So the order is: build and
-gate the change (`bun lint`, `bun fmt --check`, `bun test`, `bun run build`), then commit, push,
-and open the PR straight away with a well-formed message—no pre-commit sign-off. Then hand the
+gate the change (`bun lint`, `bun fmt --check`, the tests that cover it, `bun run build`), then
+commit, push, and open the PR straight away with a well-formed message—no pre-commit sign-off. Then hand the
 developer the preview URL (the stable branch alias, `https://<branch>.prosody.pages.dev`) and
 ask for approval. Fold any message or content feedback in by amending, and merge only on the
 developer's OK.
